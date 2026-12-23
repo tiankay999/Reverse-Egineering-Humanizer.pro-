@@ -1,0 +1,23 @@
+__turbopack_load_page_chunks__("/humanizer.pro", [
+  "static/chunks/32vyfr51szsop.js",
+  "static/chunks/18kvpgokl9yoj.js",
+  "static/chunks/0sruy-u4cz9u6.js",
+  "static/chunks/1r5y51qiuowr2.js",
+  "static/chunks/2gjvr7yjifa0l.js",
+  "static/chunks/3-no_pnd6wa5h.js",
+  "static/chunks/1isx562qg-r_b.js",
+  "static/chunks/12m9a9s4aflwh.js",
+  "static/chunks/27p8pi5wm2715.js",
+  "static/chunks/1om2cqx34tdlp.js",
+  "static/chunks/3fvybb1y3z7-t.js",
+  "static/chunks/3sto24mh2jdd8.js",
+  "static/chunks/2tnvi1wd8-55e.js",
+  "static/chunks/3c4xaswpsi2tt.js",
+  "static/chunks/059x9w99g0_9v.js",
+  "static/chunks/2nchebpnh1pw3.js",
+  "static/chunks/1wc7_ij-vjhg1.js",
+  "static/chunks/2xowvbtqdkrny.js",
+  "static/chunks/2f13gi52rcgry.js",
+  "static/chunks/0i0riy1nyofo_.css",
+  "static/chunks/turbopack-2khk3v2bl6d-6.js"
+])
