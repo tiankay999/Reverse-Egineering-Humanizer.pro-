@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Humanizer (Free & No Login) | Humanizer Pro Replica</title>
+  <meta name="description" content="Replica of Humanizer.Pro: humanize AI text and check AI score. Built for reverse-engineering lab." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="header-container">
+    <header class="nav">
+      <a class="brand" href="/"><span class="dot">H</span><span>Humanizer<em>.pro</em></span></a>
+      <div class="nav-links">
+        <a href="/pricing">Pricing</a>
+        <a class="btn-ghost hide-m" href="#" onclick="alert('Replica: auth not implemented (original has sign-in).');return false;">Login</a>
+        <a class="btn-pill" href="#bypassToolBoxId">Start for Free</a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-inner">
+        <h1 class="grad-text">Humanize AI with 100% Effectiveness</h1>
+        <p class="sub">Humanize AI text with an AI humanizer that can help you pass AI detection effortlessly.
+          <span class="line2">Try it for free!</span>
+        </p>
+        <div class="badges">
+          <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Trusted by 1,200,000+ Users</div>
+          <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>Processes 1.5M+ Words Daily</div>
+          <div class="badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>98%+ Avg. Human Scores</div>
+        </div>
+
+        <div class="tool-wrap" id="bypassToolBoxId">
+          <div class="tool">
+            <div class="tool-main">
+              <div class="tool-top">
+                <div class="model-row">
+                  <div class="model-label">Humanizer 2.0 : <span class="new">New</span></div>
+                  <div class="mode-box">
+                    <span class="help" title="Choose how strongly to rewrite">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+                    </span>
+                    <div class="modes" aria-label="Humanizer mode">
+                      <div class="mode" data-mode="FAST" title="Make simple rewrites to bypass basic detectors.">Simple</div>
+                      <div class="mode" data-mode="AGGRESSIVE" title="Make more changes to the input to bypass more AI detectors.">Normal</div>
+                      <div class="mode active" data-mode="LATEST" title="Make significant changes to the input to bypass some of the most advanced detectors.">Advanced</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tool-top-right" onclick="document.getElementById('faq').scrollIntoView({behavior:'smooth'})">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                  <span>Usage Guides</span>
+                </div>
+              </div>
+
+              <div class="tool-body">
+                <div class="panel panel-left">
+                  <div class="panel-label">Input</div>
+                  <div class="input-wrap">
+                    <textarea id="input" class="editor" placeholder="Paste your AI-generated content here"></textarea>
+                    <div class="empty-actions" id="empty-actions">
+                      <div class="empty-card" id="btn-sample"><span class="ic">✦</span><span>Try A Sample</span></div>
+                      <div class="empty-card" id="btn-paste"><span class="ic">⎘</span><span>Paste Text</span></div>
+                    </div>
+                  </div>
+                  <div class="panel-footer">
+                    <div>
+                      <div class="meta" id="meta">0 words</div>
+                    </div>
+                    <div class="actions">
+                      <button class="btn btn-secondary" id="btn-detect" type="button">Check for AI</button>
+                      <button class="btn btn-primary btn-wide" id="btn-humanize" type="button">Humanize</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="panel panel-right" id="outputView">
+                  <div class="panel-label">Humanized output</div>
+                  <div id="output" class="output placeholder">Your humanized content will appear here.</div>
+                  <div class="score-row" id="scores"></div>
+                  <div class="panel-footer">
+                    <div class="meta">Replica mock output (local)</div>
+                    <div class="actions">
+                      <button class="btn btn-secondary" id="btn-copy" type="button">Copy</button>
+                      <button class="btn btn-secondary" id="btn-clear" type="button">Clear</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tool-note">Evidence replica: UI/flow based on humanizer.pro (v20261218.01). The real service uses private backend/tRPC; this demo uses a local mock humanizer/detector.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section narrow center">
+      <p class="grad-accent">Humanizer.Pro</p>
+      <h2 class="grad-text" style="margin-top:8px">Humanize AI and Relieve Your Stress</h2>
+      <p class="lead center">Powered by a LLM trained to write with <span style="color:#fff">human nuances</span>, Humanizer Pro is the AI humanizer you can rely on to get <span style="color:#fff">truly human-like writing</span> that <span style="color:#fff">passes any AI detector</span>. Whether you are facing tight deadlines or stringent AI content detection, we can help you effortlessly humanize AI to attain academic or business success.</p>
+      <a class="cta" href="#bypassToolBoxId">Try Humanizer.Pro</a>
+      <div class="stress-img" style="margin-top:34px;height:360px;background:radial-gradient(ellipse 60% 60% at 50% 40%, rgba(40,120,255,.35), transparent 70%), linear-gradient(180deg,#0f1a28,#091018);border:1px solid #2d3a4a;display:flex;align-items:center;justify-content:center;color:#9fc7ff;font-size:18px;">[Original site hero illustration placeholder]</div>
+    </section>
+
+    <section class="detectors">
+      <div class="det-row">
+        <div class="det-left">
+          <h2 class="grad-text">Humanize AI to Pass All Detectors</h2>
+          <p>Humanzier.Pro outputs text that can get 90%+ human scores on all AI detectors.</p>
+        </div>
+        <div class="det-card">
+          <div class="det-slide active"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">Originality.ai</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">98% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">Originality.ai</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">GPTZero</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">97% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">GPTZero</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">ZeroGPT</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">99% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">ZeroGPT</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">Copyleaks</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">96% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">Copyleaks</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">Crossplag</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">95% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">Crossplag</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">Writer</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">97% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">Writer</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">Quillbot</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">96% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">Quillbot</div><div class="det-score">Passes with high human score</div></div></div>
+          <div class="det-slide"><div style="aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1b2330,#0f1722);border:1px solid #334055;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px"><div style="font-size:28px;font-weight:800">Sapling</div><div style="color:#8ce0ba;font-size:22px;font-weight:700">98% Human</div><div style="color:#8ea0b5">Sample detector result (replica)</div></div><div class="det-caption"><div class="det-name">Sapling</div><div class="det-score">Passes with high human score</div></div></div>
+        </div>
+      </div>
+      <div class="det-tabs">
+        <div class="det-tab active"><div class="logo">◎</div><span>Originality.AI</span></div>
+        <div class="det-tab"><div class="logo">GZ</div><span>GPTZero</span></div>
+        <div class="det-tab"><div class="logo">Z0</div><span>ZeroGPT</span></div>
+        <div class="det-tab"><div class="logo">C</div><span>Copyleaks</span></div>
+        <div class="det-tab"><div class="logo">⊕</div><span>Crossplag</span></div>
+        <div class="det-tab"><div class="logo">W</div><span>Writer</span></div>
+        <div class="det-tab"><div class="logo">Q</div><span>Quillbot</span></div>
+        <div class="det-tab"><div class="logo">S</div><span>Sapling</span></div>
+      </div>
+    </section>
+
+    <section class="section narrow center" style="padding-top:200px">
+      <p class="grad-accent">Versatile Humanizer</p>
+      <h2 class="grad-text" style="margin-top:10px">AI to Human Text Converter for Any Writing</h2>
+      <p class="lead center" style="max-width:760px">Whether you're working on a school essay, business report, or any other writing project, Humanizer.Pro can humanize AI writing for any scenario. We help your content feel more natural and personal, and have high human scores on AI detectors. Our AI humanizer makes your content safe to use in:</p>
+      <div class="use-grid">
+        <div class="use-item"><span class="ic">📝</span><p>Homework answers</p></div>
+        <div class="use-item"><span class="ic">📄</span><p>Essays</p></div>
+        <div class="use-item"><span class="ic">✉️</span><p>Emails</p></div>
+        <div class="use-item"><span class="ic">📊</span><p>Business reports</p></div>
+        <div class="use-item"><span class="ic">🌐</span><p>Website articles</p></div>
+        <div class="use-item"><span class="ic">➕</span><p>Others</p></div>
+      </div>
+      <a class="cta" href="#bypassToolBoxId">Try Humanizer.Pro</a>
+    </section>
+
+    <section class="split">
+      <div class="split-box">
+        <div class="inner">
+          <h2 class="grad-text">Error-Free, Human Text</h2>
+          <p class="lead center" style="font-size:18px;margin-top:14px">Get humanized content with readability and grammatical precision through Humanizer.Pro. Our AI humanizer doesn't just humanize AI content, but also ensures all outputs have no errors and read like they were written by a professional human writer.</p>
+          <div class="process">
+            <span>AI Text</span><span class="arrow">→</span><span>Humanize</span><span class="arrow">→</span><span>Human-Like Result</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="plag">
+      <div class="copy">
+        <p class="grad-accent">100% Plagiarism-Free</p>
+        <h2 class="grad-text" style="margin-top:10px">Pass Plagiarism Checkers</h2>
+        <p class="lead" style="font-size:18px">We structure each piece of humanized AI writing to guarantee that it's fresh, unique and can pass plagiarism checkers with no trouble. We make sure your content is compliant with academic and professional standards.</p>
+        <a class="cta" href="#bypassToolBoxId">Try Humanizer.Pro</a>
+      </div>
+      <div class="visual">
+        <div class="plag-visual"><div class="shield">✓</div><div class="check-badge">✓</div></div>
+      </div>
+    </section>
+
+    <section class="section narrow center">
+      <h2 class="grad-text">A Recognized AI Humanizer</h2>
+      <p class="lead center" style="max-width:800px">Humanizer.Pro is well-recognized by professionals and innovators from various sectors.</p>
+      <div class="logos">
+        <span class="logo-pill">zendesk</span>
+        <span class="logo-pill">HubSpot</span>
+        <span class="logo-pill serif">Intuit mailchimp</span>
+        <span class="logo-pill serif">MIT</span>
+        <span class="logo-pill serif">Stanford</span>
+        <span class="logo-pill serif">University of Chicago</span>
+      </div>
+    </section>
+
+    <section class="faq-wrap" id="faq">
+      <h2 class="grad-text center">FAQs</h2>
+      <div class="faq-list">
+        <div class="faq-item"><button class="faq-q"><span>What is an AI humanizer?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>An AI humanizer, or an AI to human text converter, is a smart rewriting tool that can humanize AI-generated content into natural, human-like writing. AI humanizers work by analyzing the original AI text and rewriting it with more natural word choices, better sentence flow, and human-like patterns.</p><p>By doing so, AI humanizers create content that feels authentic and can pass AI detectors. It's especially helpful for students, writers, and professionals who want their content to sound genuine, relatable and safe to use rather than obviously AI-generated.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>What is the best AI humanizer?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>For most people, the best AI humanizer should be one that can truly humanize AI text into natural, conversational writing that feels authentic. The ideal AI humanizer should produce content that's completely undetectable by AI checkers while maintaining perfect grammar and readability.</p><p>Humanizer Pro stands out as the top choice because it doesn't just change a few words here and there - it completely rewrites your content with human-like thinking patterns. Unlike other tools that might leave your text still sounding AI or full of errors, Humanizer Pro ensures your writing is correct, flows naturally and connects with readers on a personal level, making it the most reliable option available.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>What is Humanizer.Pro?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>Humanizer.Pro is a cutting-edge AI humanizer specifically designed to help you humanize AI text into genuinely human-like content with just a few clicks. Our tool uses advanced language models that have been specially trained to understand and replicate human writing patterns, emotions, and natural speech rhythms.</p><p>When humanizing AI content, Humanizer.Pro doesn't just swap out words - we completely restructure sentences to sound like they came from a real person's thoughts and experiences. Whether you're working on essays, blog posts, or creative writing, our humanizer ensures your content bypasses all major AI detectors while maintaining your original message and meaning perfectly.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Is Humanizer.Pro free?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>Yes, Humanizer Pro offers a free plan that lets you experience AI humanizing power without spending any money. Our free version gives you access to the core humanizing features, so you can see how effectively we turn AI text into natural, undetectable content. And we also offer a premium plan with more credits and additional features for heavy users.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Can Humanizer Pro humanize AI text in non-English languages?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>Absolutely! Humanizer Pro breaks down language barriers by supporting AI humanization in over 50 different languages from around the world. Whether you're writing in Spanish, French, German, Japanese, or dozens of other languages, our AI humanizer understands the unique patterns and cultural nuances that make each language sound natural and authentic.</p><p>This makes Humanizer Pro the perfect solution for international students, global businesses, and multilingual content creators who need their writing to connect with diverse audiences. We help you reach readers worldwide more easily!</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Is it safe to humanize AI with Humanizer Pro for school assignments?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>We understand this is a big concern for students! While Humanizer Pro converts AI text to human writing, it's always important to follow your school's rules about AI use. Every school has different policies, so we recommend checking with your teachers first.</p><p>Many educators are okay with using AI as a writing helper, similar to how you might use spell check or grammar tools. The key is being honest about how you use these tools and making sure your own ideas and learning come first. Always use Humanizer Pro as a writing assistant rather than someone doing the work for you.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>Can content humanized with Humanizer Pro rank high on Google?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>Yes, content processed through Humanizer Pro has excellent potential for high search engine rankings!</p><p>Google's algorithms are getting smarter at detecting and penalizing obviously content that lacks human insight and genuine value. When search engines spot a large amount of robotic, machine-generated text in a website, they may push it down in rankings or remove it entirely from search results.</p><p>Our AI humanizer solves this problem by helping you create content that reads naturally, engages readers authentically. We provide the human touch that search engines value. By making your AI content genuinely human-written, we help you avoid penalties, improve user engagement, and rank high in search engines.</p></div></div></div>
+        <div class="faq-item"><button class="faq-q"><span>How much AI text can I humanize at once with Humanizer Pro?</span><span class="pm">+</span></button><div class="faq-a"><div class="inner"><p>With our free plan, you can humanize 200 words at a time. Our paid plan comes with no limit on how many words you can input. This is more helpful if you're trying to humanize longer AI content. For more information, check out our <a href="/pricing">pricing page</a>!</p></div></div></div>
+      </div>
+    </section>
+
+    <div class="contact-band">
+      <div class="contact-card">
+        <div class="copy">
+          <h2 class="grad-text">Still Have Questions?<br/>Get in Touch!</h2>
+          <p>Still have questions about our services? Want to know more about how Humanizer Pro can humanize your AI text? Contact us now, and we can answer any questions you may have!</p>
+        </div>
+        <a class="contact-btn" href="mailto:hello@humanizer.pro">Contact Us <span>→</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <a class="brand" href="/" style="font-size:24px"><span class="dot" style="width:28px;height:28px;font-size:14px">H</span><span>Humanizer<em>.pro</em></span></a>
+      <div class="foot-links">
+        <a href="#">About Us</a><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Refund Policy</a><a href="mailto:hello@humanizer.pro">Contact Us</a>
+      </div>
+      <div class="foot-right">
+        <span>© 2026 Humanizer.pro. All rights reserved.</span>
+        <div class="socials"><a href="https://x.com/HumanizerPro" aria-label="X">X</a><a href="https://www.youtube.com/@its_HumanizerPro" aria-label="YouTube">YT</a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
